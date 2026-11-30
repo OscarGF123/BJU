@@ -190,7 +190,7 @@ class PasswordResetRequestForm(forms.Form):
         try:
             # Ajusta este campo según tu modelo User
             # Podría ser: identificacion, documento, cedula, etc.
-            user = User.objects.get(numero_identificacion=numero_identificacion, activo=True)
+            user = User.objects.get(numero_identificacion=numero_identificacion, is_verified=True)
         except User.DoesNotExist:
             raise ValidationError(
                 'No existe una cuenta activa con este número de identificación.'

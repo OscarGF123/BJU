@@ -37,6 +37,7 @@ class PasswordResetRequestView(FormView):
     success_url = reverse_lazy('login:password_reset_done')
 
     def form_valid(self, form):
+        print('rompe aki')
         # Obtener el usuario del formulario
         user = form.get_user()
         

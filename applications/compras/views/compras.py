@@ -27,7 +27,10 @@ ESTADOS_CANCELADOS = [
     'retenido'
     'caducada'
     'abandonada'
-    'cancelada'
+    'cancelada',
+    'expirado',
+    'cobro_sin_generar',
+    'desconocido'
 ]
 
 def estado_para_cliente(venta):
@@ -46,6 +49,7 @@ class Compras(ListView):
     template_name = 'pagina_principal/compras.html'
     context_object_name = "compras"
 
+    
     def get_queryset(self):
         usuario_id = self.request.session.get("_auth_user_id")
         imagen_del_producto = (
@@ -90,7 +94,7 @@ class Compras(ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-
+        context['login'] = True if self.request.user.is_authenticated else False
         return context
 
 class DetalleCompraView(View):

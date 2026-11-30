@@ -190,7 +190,7 @@ def _correos_administradores():
     # AJUSTA este filtro a cómo identificas a un administrador en tu modelo
     return list(
         Usuario.objects
-        .filter(is_active=True, rol="administrador")
+        .filter(is_verified=True, rol__in=["admin", 'superadmin'])
         .exclude(email="")
         .values_list("email", flat=True)
     )

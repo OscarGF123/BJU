@@ -36,6 +36,9 @@ class EditarVenta(VistaBaseEditar):
     model = Ventas
     form_class = VentaForm
 
+    def form_invalid(self, form):
+        return super().form_invalid(form)
+
 class EliminarVenta(VistaBaseEliminar):
 
     model = Ventas

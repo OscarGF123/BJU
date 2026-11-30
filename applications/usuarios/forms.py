@@ -28,10 +28,13 @@ class UsuarioForm(RegistroForm):
         widget=forms.Select(attrs={'class': 'bj-form-control'}),
         label='Rol'
     )
-    
+    is_verified = forms.BooleanField(
+        widget=forms.Select(attrs={'class': 'bj-form-control'}),
+        label='Verificacion'
+    )
     class Meta(RegistroForm.Meta):
         fields = ['username', 'email', 'first_name', 'last_name', 'tipo_identificacion', 
-                 'numero_identificacion', 'direccion', 'fecha_nacimiento', 'rol', 
+                 'numero_identificacion', 'direccion', 'fecha_nacimiento', 'rol', 'is_verified',
                  'password', 'conf_contrasena']
 
 class CrearAdminForm(forms.Form):
@@ -79,6 +82,7 @@ class CrearAdminForm(forms.Form):
         widget=forms.Select(attrs={'class': 'bj-form-control'}),
         label='Nivel de Administrador'
     )
+
 
     def clean_username(self):
         username = self.cleaned_data['username']
