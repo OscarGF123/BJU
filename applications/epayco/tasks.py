@@ -187,7 +187,7 @@ from applications.usuarios.models import Usuario
 
 
 def _correos_administradores():
-    # AJUSTA este filtro a cómo identificas a un administrador en tu modelo
+    # Recopila todos los correos de los admins y super admins
     return list(
         Usuario.objects
         .filter(is_verified=True, rol__in=["admin", 'superadmin'])
@@ -227,7 +227,7 @@ def notificar_admins_nuevo_envio(self, venta_id):
         f"Método de pago: {venta.metodo_pago}\n"
         f"Total: ${venta.total:,.0f}\n\n"
         f"Productos:\n{lineas}\n\n"
-        f"Cuando tengas el número de guía, regístralo en la venta #{venta.id} "
+        f"Cuando tengas el número de guía, actualizalo en el campo \"numero_guia\" de la venta #{venta.id} "
         f"desde el panel de ventas para iniciar el seguimiento."
     )
 

@@ -9,6 +9,8 @@ from applications.epayco.services import EpaycoService
 from applications.productos.models import Producto
 from django.utils import timezone
 
+from applications.usuarios.models import Usuario
+
 load_dotenv()
 
 # Create your tests here.
@@ -18,9 +20,12 @@ print(timezone.now() - timedelta(days=5))
 #     print(f'[FORZAR ERROR DE INICIO DE SESION EN EPAYCO] intento {i}')
 #     epayco = EpaycoService()._obtener_token()
 # Ventas.objects.all().delete()
-for i in Ventas.objects.all():
-    print(f'id: {i.id} estado: {i.estado_venta} | ref_epayco: {i.referencia_pago} | link_cobro: {i.link_cobro} | fecha_expiracion {i.fecha_expiracion}')
-
+# for i in Ventas.objects.all():
+#     print(f'id: {i.id} estado: {i.estado_venta} | ref_epayco: {i.referencia_pago} | link_cobro: {i.link_cobro} | fecha_expiracion {i.fecha_expiracion}')
+print((Usuario.objects
+.filter(is_verified=True, rol__in=["admin", 'superadmin'])
+.exclude(email="")
+.values_list("email", flat=True)))
 # print(epayco.inactivar_link(11743161, 'a@gmail.com'))
 
 # venta = Ventas.objects.filter(id=41).update(fecha_expiracion=timezone.now() - timedelta(days=6), estado_venta="en_proceso")
