@@ -122,7 +122,7 @@ class VentaForm(ModelForm):
         # Validacion para cambiar el None como string a un None puro
         numero_guia = self.cleaned_data.get('numero_guia')
         if self.instance and self.instance.pk:
-            if numero_guia == "None":
+            if numero_guia in ["None", "null"]:
                 return None
 
         return numero_guia

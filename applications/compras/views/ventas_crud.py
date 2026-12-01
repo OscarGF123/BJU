@@ -3,8 +3,10 @@ from django.views.generic import ListView
 
 from applications.common.views import VistaBaseCrear, VistaBaseEditar, VistaBaseEliminar
 from applications.common.mixins import AdminRequiredMixin, ClienteRequiredMixin
+from applications.envios.models import Pedido
 from applications.epayco.models import Ventas
 from applications.compras.forms import VentaForm
+from applications.envios.services import iniciar_trackeo
 
 class ListarVenta(AdminRequiredMixin, ListView):
 
@@ -36,9 +38,27 @@ class EditarVenta(VistaBaseEditar):
     model = Ventas
     form_class = VentaForm
 
-    def form_invalid(self, form):
-        return super().form_invalid(form)
+    def form_valid(self, form):
+        respuesta = super().form_valid(form)
+        
+        venta = self.object
+        numero_guia = (venta.numero_guia or "").strip()
+        pedido = getattr(venta, "pedido", None)
+        pedido = Pedido.objects.filter(venta=venta.id)
+        pedido = pedido.first() if pedido.exists() else None
+        print("aqui")
+        if pedido and pedido.guia_registrada and pedido.registro_confirmado:
+            print("Venta ya ha sido trackeada")
 
+        
+        resultado = iniciar_trackeo(self.object)
+        if resultado == "iniciado":
+            pedido = Pedido.objects.filter(venta=venta.id).first()
+            print(self.request, "Trackeo iniciado para esta venta.")
+        elif resultado == "no_pagada":
+            print(self.request, "La venta no está pagada: no se inició el trackeo.")
+
+        return respuesta
 class EliminarVenta(VistaBaseEliminar):
 
     model = Ventas

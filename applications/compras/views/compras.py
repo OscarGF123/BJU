@@ -145,7 +145,7 @@ class DetalleCompraView(View):
             'status': 'success',
             'venta': {
                 'id': venta.id,
-                'fecha': venta.fecha_creacion.strftime('%d/%m/%Y %H:%M'),
+                'fecha': timezone.localtime(venta.fecha_creacion).strftime('%d/%m/%Y %H:%M'),
                 'estado': estado_para_cliente(venta),
                 'estado_display': venta.get_estado_venta_display(),
                 'metodo_pago': venta.metodo_pago,

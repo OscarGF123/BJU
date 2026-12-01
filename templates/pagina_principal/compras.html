@@ -72,11 +72,11 @@
                                 Ver compra
                             </button>
                             
-                            <button class="btn-recomprar" id="{{compra.id}}">
+                            <button class="btn-recomprar" data-id="{{ compra.id }}">
                                 <i class="fas fa-redo-alt"></i> Volver a comprar
                             </button>
 
-                            <button type="button" class="btn-cancelar" id="{{compra.id}}" 
+                            <button type="button" class="btn-cancelar" data-id="{{ compra.id }}"
                             {% if compra.estado_venta != "creada" and compra.estado_venta != "en_proceso" %} ==  %}}
                                 style="display: none;" 
                             {% endif %}>
@@ -135,7 +135,7 @@
             <div class="modal-compra-body" id="mcBody">
                 <p class="mc-cargando">Cargando detalle...</p>
             </div>
-
+            <div class="mc-historial" id="mcHistorial"></div>
             <div class="modal-compra-footer">
                 <div class="mc-resumen-row"><span>Subtotal</span><span id="mcSubtotal"></span></div>
                 <div class="mc-resumen-row"><span>Descuento</span><span id="mcDescuento" class="mc-verde"></span></div>
@@ -179,6 +179,7 @@
         function abrirModalCompra(ventaId) {
             const modal = document.getElementById('modalCompra');
             document.getElementById('mcBody').innerHTML = '<p class="mc-cargando">Cargando detalle...</p>';
+            document.getElementById('mcHistorial').innerHTML = '';
             modal.classList.add('open');
             document.body.style.overflow = 'hidden';
 
@@ -195,7 +196,13 @@
 
                 const estado = document.getElementById('mcEstado');
                 estado.className = 'modal-compra-estado ' + (clasesEstado[v.estado] || '');
-                estado.textContent = v.estado_display;
+                const textoEstado = {
+                    pendiente: 'Pendiente de despacho',
+                    en_camino: 'En camino',
+                    entregado: 'Entregado',
+                    cancelado: 'Cancelado'
+                };
+                estado.textContent = textoEstado[v.estado] || v.estado_display;
 
                 document.getElementById('mcBody').innerHTML =
                     v.productos.map(p => `
@@ -211,7 +218,18 @@
                         <div class="mc-dato"><small>Método de pago</small><span>${esc(v.metodo_pago)}</span></div>
                         <div class="mc-dato"><small>Dirección de envío</small><span>${esc(v.direccion)}</span></div>
                     </div>`;
-
+                const eventos = v.eventos || [];
+                document.getElementById('mcHistorial').innerHTML = eventos.length
+                    ? `<h3 class="mc-historial-titulo">Historial de envío</h3>
+                    <ul class="mc-timeline">` +
+                    eventos.map(e => `
+                            <li>
+                                <span class="mc-tl-fecha">${esc(e.fecha)}</span>
+                                <p class="mc-tl-desc">${esc(e.descripcion)}</p>
+                                ${e.ubicacion ? `<small>${esc(e.ubicacion)}</small>` : ''}
+                            </li>`).join('') +
+                    `</ul>`
+                    : (v.estado === 'cancelado' ? '' : '<p class="mc-cargando">Aún no hay movimientos de envío.</p>');
                 document.getElementById('mcSubtotal').textContent = formatoCOP(v.subtotal);
                 document.getElementById('mcDescuento').textContent = '-' + formatoCOP(v.descuento);
                 document.getElementById('mcEnvio').textContent = 'GRATIS';
@@ -238,7 +256,7 @@
         document.querySelectorAll('.btn-recomprar').forEach(e => {
             e.addEventListener('click', function () {
                 
-                let ventaActualId = this.id
+                let ventaActualId = this.dataset.id  
                 const btn = this;
                 btn.disabled = true;
 
@@ -293,7 +311,7 @@
         document.querySelectorAll(".btn-cancelar").forEach(e => {
             e.addEventListener('click', function () {
 
-                fetch(`/compras/cancelar/${this.id}`, {
+                fetch(`/compras/cancelar/${this.dataset.id}`, {
                     method: 'POST',
                     headers: {
                         'X-CSRFToken': csrftoken,
