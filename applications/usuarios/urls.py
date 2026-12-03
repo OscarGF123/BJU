@@ -20,5 +20,7 @@ urlpatterns = [
     path('editar_tipo_identificacion/<int:pk>/', EditarTipoIdentificacion.as_view(), name="editar_tipo_Identificacion"),
     path('eliminar_tipo_identificacion/<int:pk>/', EliminarTipoIdentificacion.as_view(), name="eliminar_tipo_identificacion")
 
+    # Modificar Perfil
+
 
 ]
