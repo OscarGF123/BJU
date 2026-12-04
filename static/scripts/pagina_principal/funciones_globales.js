@@ -89,3 +89,33 @@ window.seleccionarItem = function (item_id=null, seleccionado=null, seleccionarT
     }).then(r => r.json())
 
 }
+// Íconos SVG (ojo abierto y ojo tachado). Usan currentColor para tomar el color del CSS.
+const ICONO_OJO = `<i class="fa-jelly-fill fa-regular fa-eye"></i>`;
+
+const ICONO_OJO_TACHADO = `<i class="fa-sharp fa-solid fa-eye-slash"></i>`;
+
+document.querySelectorAll('input[type="password"]').forEach(function (input) {
+
+    // 1. Envolver el input en un contenedor para poder posicionar el botón encima
+    const contenedor = document.createElement('div');
+    contenedor.className = 'password-wrapper';
+    input.parentNode.insertBefore(contenedor, input);
+    contenedor.appendChild(input);
+
+    // 2. Crear el botón
+    const boton = document.createElement('button');
+    boton.type = 'button';   // MUY IMPORTANTE: si no, el botón enviaría el formulario
+    boton.className = 'toggle-password';
+    boton.setAttribute('aria-label', 'Mostrar contraseña');
+    boton.innerHTML = ICONO_OJO;
+    contenedor.appendChild(boton);
+
+    // 3. Al hacer clic, alternar entre mostrar y ocultar
+    boton.addEventListener('click', function () {
+        const estaOculta = input.type === 'password';
+
+        input.type = estaOculta ? 'text' : 'password';
+        boton.innerHTML = estaOculta ? ICONO_OJO_TACHADO : ICONO_OJO;
+        boton.setAttribute('aria-label', estaOculta ? 'Ocultar contraseña' : 'Mostrar contraseña');
+    });
+});

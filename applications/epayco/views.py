@@ -9,9 +9,9 @@ from django.views import View
 from django.db import transaction
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 from applications.carrito_compras.models import ItemsCarritoCompras
-from applications.common.mixins import ClienteRequiredMixin
 from applications.carrito_compras.views import calcular_venta
 from applications.epayco.models import ItemsVentas, Ventas
 from applications.epayco.services import EpaycoService
@@ -63,14 +63,19 @@ class ConfirmacionPago(View):
         
         return HttpResponse(status=200)
 
-class IniciarPago(View, ClienteRequiredMixin):
+class IniciarPago(View, LoginRequiredMixin):
 
     def post(self, request):
         
         # Validar si hay por lo menos un producto seleccionado antes de pagar
         usuario = request.user
-            # Crear Venta
 
+        if not usuario.is_authenticated:
+            return JsonResponse({
+                'status': "error", 
+                "type": "Compra no iniciada", 
+                'message': "Para iniciar el proceso de pago debes iniciar sesión."
+                })
         venta = Ventas.objects.filter(usuario=usuario.id, estado_venta__in=['creada', 'en_proceso'])
         cobro = calcular_venta(request)
 

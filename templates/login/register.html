@@ -39,28 +39,32 @@
     <main class="main-container">
         <section class="login-section">
             <div class="login-container">
-                    <h1 class="login-title">Registrarse</h1>
-                    <p class="login-subtitle">Crea tu cuenta urbana</p>
-                <form action="" id="formularioRegistro">
-                    {% for field in form.visible_fields %}
-                        <!-- Se ubican los campos de 2 en 2 -->
-                        {% if forloop.counter0|divisibleby:2 %}
-                            <div class="form-row">
-                        {% endif %}
-                        
-                        <div class="form-group">
-                            <label class="form-label">{{ field.label }}</label>
-                            {{ field }}
-                        </div>
-                        
-                        {% if forloop.counter|divisibleby:2 or forloop.last %}
+                    {% block titulo %}
+                        <h1 class="login-title">Registrarse</h1>
+                        <p class="login-subtitle">Crea tu cuenta urbana</p>
+                    {% endblock %}
+                {% block formulario %}
+                    <form action="" id="formularioRegistro">
+                        {% for field in form.visible_fields %}
+                            <!-- Se ubican los campos de 2 en 2 -->
+                            {% if forloop.counter0|divisibleby:2 %}
+                                <div class="form-row">
+                            {% endif %}
+                            
+                            <div class="form-group">
+                                <label class="form-label">{{ field.label }}</label>
+                                {{ field }}
                             </div>
-                        {% endif %}
-                    {% endfor %}
-                        <button type="submit" class="bj-btn bj-btn-primary" id="registroBtn">
-                            Registrarse
-                        </button>
-                </form>
+                            
+                            {% if forloop.counter|divisibleby:2 or forloop.last %}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                            <button type="submit" class="bj-btn bj-btn-primary" id="registroBtn">
+                                Registrarse
+                            </button>
+                    </form>
+                {% endblock %}
             </div>
         </section>
     </main>

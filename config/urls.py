@@ -15,7 +15,7 @@ urlpatterns = [
     path('admin/', include('applications.productos.urls')),
     path('admin/', include('applications.usuarios.urls')),
     path('', include('applications.login.urls')),
-    path('', include('applications.tienda.urls')),
+    path('', include('applications.tienda.urls'),),
     path('carrito/', include('applications.carrito_compras.urls')),
     path('pago/', include('applications.epayco.urls')),
     path('compras/', include('applications.compras.urls')),

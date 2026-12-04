@@ -1,0 +1,26 @@
+{% extends 'login/register.html' %}
+{% block titulo %}
+    <h1 class="login-title">Modificar datos personales</h1>
+{% endblock %}
+{% block formulario %}
+    <form action="" id="modificarPerfil">
+        {% for field in form.visible_fields %}
+            <!-- Se ubican los campos de 2 en 2 -->
+            {% if forloop.counter0|divisibleby:2 %}
+                <div class="form-row">
+            {% endif %}
+            
+            <div class="form-group">
+                <label class="form-label">{{ field.label }}</label>
+                {{ field }}
+            </div>
+            
+            {% if forloop.counter|divisibleby:2 or forloop.last %}
+                </div>
+            {% endif %}
+        {% endfor %}
+            <button type="submit" class="bj-btn bj-btn-primary" id="registroBtn">
+                Modificar
+            </button>
+    </form>
+{% endblock %}

@@ -55,6 +55,12 @@
 
     <!-- Scripts SweetAlert 2 -->
     <script src="{% static 'SweetAlert2/sweetalert2.all.min.js' %}"></script>
+    <script>
+        window.Swal = Swal.mixin({
+            background: '#1e1e1e',
+            color: '#fff'
+        });
+    </script>
 
     <!--Script de funciones globales -->
     <script src="{% static 'scripts/pagina_principal/funciones_globales.js' %}" defer></script>
@@ -153,7 +159,7 @@
                                         <div class="user-dropdown-divider"></div>
 
                                         <!-- OPCIONES -->
-                                        <a href="/perfil/" class="user-dropdown-item">
+                                        <a href="/modificar_perfil/" class="user-dropdown-item">
                                             <i class="fas fa-user"></i>
                                             <span>Mis datos</span>
                                         </a>

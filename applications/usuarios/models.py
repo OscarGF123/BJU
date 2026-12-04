@@ -38,7 +38,7 @@ class Usuario(AbstractUser):
 
 
     # Campos opciones
-    direccion = models.CharField(max_length=120, blank=True, verbose_name="Dirección")
+    direccion = models.CharField(max_length=120, verbose_name="Dirección")
     fecha_nacimiento = models.DateField(null=True, blank=True, verbose_name="Fecha de nacimiento")
 
     # Campos especificos para clientes (null=True para no afectar otros roles)

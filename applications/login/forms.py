@@ -66,7 +66,6 @@ class RegistroForm(forms.ModelForm):
         label='Número de Identificación'
     )
     direccion = forms.CharField(
-        required=False,
         widget=forms.Textarea(attrs={'class': 'bj-form-control', 'rows': 3}),
         label='Dirección'
     )
@@ -88,7 +87,6 @@ class RegistroForm(forms.ModelForm):
     def clean_username(self):
         username = self.cleaned_data['username']
         
-        # ✅ CORREGIDO: Verificar si es edición o creación
         if self.instance and self.instance.pk:
             # Para edición: excluir la instancia actual
             if Usuario.objects.filter(username=username).exclude(pk=self.instance.pk).exists():
@@ -281,3 +279,4 @@ class SetNewPasswordForm(forms.Form):
             self.user.save()
             return self.user
         return None
+

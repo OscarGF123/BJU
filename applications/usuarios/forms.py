@@ -28,10 +28,6 @@ class UsuarioForm(RegistroForm):
         widget=forms.Select(attrs={'class': 'bj-form-control'}),
         label='Rol'
     )
-    is_verified = forms.BooleanField(
-        widget=forms.Select(attrs={'class': 'bj-form-control'}),
-        label='Verificacion'
-    )
     class Meta(RegistroForm.Meta):
         fields = ['username', 'email', 'first_name', 'last_name', 'tipo_identificacion', 
                  'numero_identificacion', 'direccion', 'fecha_nacimiento', 'rol', 'is_verified',
@@ -95,4 +91,114 @@ class CrearAdminForm(forms.Form):
         if Usuario.objects.filter(numero_identificacion=numero).exists():
             raise ValidationError('Este número de identificación ya está registrado')
         return numero
-    
+
+from django import forms
+from django.contrib.auth import password_validation
+from django.core.exceptions import ValidationError
+
+class ModificarPerfilForm(forms.ModelForm):
+
+    password = forms.CharField(
+        required=False,
+        min_length=8,
+        widget=forms.PasswordInput(attrs={
+            'class': 'bj-form-control',
+            'autocomplete': 'new-password',
+        }),
+        label='Nueva contraseña',
+    )
+    conf_contrasena = forms.CharField(
+        required=False,
+        widget=forms.PasswordInput(attrs={
+            'class': 'bj-form-control',
+            'autocomplete': 'new-password',
+        }),
+        label='Confirmar contraseña',
+    )
+
+    # ---------- DATOS PERSONALES ----------
+    tipo_identificacion = forms.ModelChoiceField(
+        queryset=TipoIdentificacion.objects.all(),
+        widget=forms.Select(attrs={'class': 'bj-form-control'}),
+        label='Tipo de Identificación',
+    )
+    fecha_nacimiento = forms.DateField(
+        required=False,
+        widget=forms.DateInput(
+            attrs={'class': 'bj-form-control', 'type': 'date'},
+            format='%Y-%m-%d',
+        ),
+        label='Fecha de Nacimiento',
+    )
+
+    class Meta:
+        model = Usuario
+        fields = [
+            'username', 'email', 'first_name', 'last_name',
+            'tipo_identificacion', 'numero_identificacion',
+            'fecha_nacimiento', 'telefono', 'direccion',
+        ]
+        labels = {
+            'username': 'Usuario',
+            'email': 'Email',
+            'first_name': 'Nombre',
+            'last_name': 'Apellido',
+            'numero_identificacion': 'Número de Identificación',
+            'telefono': 'Teléfono',
+            'direccion': 'Dirección',
+        }
+        widgets = {
+            'username': forms.TextInput(attrs={'class': 'bj-form-control'}),
+            'email': forms.EmailInput(attrs={'class': 'bj-form-control'}),
+            'first_name': forms.TextInput(attrs={'class': 'bj-form-control'}),
+            'last_name': forms.TextInput(attrs={'class': 'bj-form-control'}),
+            'numero_identificacion': forms.NumberInput(attrs={'class': 'bj-form-control'}),
+            'telefono': forms.NumberInput(attrs={'class': 'bj-form-control'}),
+            'direccion': forms.Textarea(attrs={'class': 'bj-form-control', 'rows': 3}),
+        }
+
+    # ---------- VALIDACIONES DE CAMPOS ÚNICOS ----------
+    def clean_username(self):
+        username = self.cleaned_data['username']
+        if Usuario.objects.filter(username=username).exclude(pk=self.instance.pk).exists():
+            raise ValidationError('Este nombre de usuario ya está en uso')
+        return username
+
+    def clean_email(self):
+        email = self.cleaned_data['email']
+        if Usuario.objects.filter(email=email).exclude(pk=self.instance.pk).exists():
+            raise ValidationError('Este email ya está registrado')
+        return email
+
+    def clean_numero_identificacion(self):
+        numero = self.cleaned_data['numero_identificacion']
+        if Usuario.objects.filter(numero_identificacion=numero).exclude(pk=self.instance.pk).exists():
+            raise ValidationError('Este número de identificación ya está registrado')
+        return numero
+
+    # ---------- VALIDACIÓN DE CONTRASEÑAS ----------
+    def clean(self):
+        cleaned_data = super().clean()
+        password = cleaned_data.get('password')
+        conf_contrasena = cleaned_data.get('conf_contrasena')
+
+        # Solo validamos si escribió algo en cualquiera de los dos
+        if password or conf_contrasena:
+            if password != conf_contrasena:
+                self.add_error('conf_contrasena', 'Las contraseñas no coinciden')
+            else:
+                try:
+                    password_validation.validate_password(password, self.instance)
+                except ValidationError as e:
+                    self.add_error('password', e)
+
+        return cleaned_data
+
+    def save(self, commit=True):
+        usuario = super().save(commit=False)   
+        password = self.cleaned_data.get('password')
+        if password:
+            usuario.set_password(password)    
+        if commit:
+            usuario.save()
+        return usuario

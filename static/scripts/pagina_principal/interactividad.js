@@ -157,7 +157,7 @@ BJU.showNotification = function(message, type = 'success') {
         Toast.fire({
             icon: type,
             title: message,
-            background: '#2d2d2d',
+            background: '#1e1e1e',
             color: '#fff'
         });
         return;
