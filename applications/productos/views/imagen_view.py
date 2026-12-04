@@ -17,7 +17,7 @@ class ListarImagen(AdminRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['seccion_plural'] = "Imagenes"
+        context['seccion_plural'] = "Imágenes"
         context['seccion'] = "Imagen"
         context['formulario'] = ImagenForm()
         context['campos'] =  [i.name for i in self.model._meta.fields if not i.name.endswith('_ptr')]
@@ -63,7 +63,7 @@ class EliminarImagen(VistaBaseEliminar):
     def delete(self, request, *args, **kwargs):
         eliminar = super().delete(request, *args, **kwargs)
 
-        # Eliminar imagen despues de eliminar el registro de la base de datos
+        # Eliminar la imagen después de eliminar el registro de la base de datos
         ruta_imagen = self.object.link_imagen.path
         if ruta_imagen and os.path.exists(ruta_imagen):
             os.remove(ruta_imagen)

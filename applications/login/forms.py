@@ -9,7 +9,7 @@ class LoginForm(forms.Form):
         max_length=150,
         widget=forms.TextInput(attrs={
             'class': 'bj-form-control',
-            'placeholder': 'Usuario o Email',
+            'placeholder': 'Usuario o correo electrónico',
             'required': True,
             'autocomplete': "username"
         }),
@@ -20,7 +20,7 @@ class LoginForm(forms.Form):
             'class': 'bj-form-control',
             'placeholder': 'Contraseña',
             'required': True,
-            'autocomplete': "current-pasword"
+            'autocomplete': "current-password"
         }),
         label='Contraseña'
     )
@@ -43,7 +43,7 @@ class RegistroForm(forms.ModelForm):
     )
     email = forms.EmailField(
         widget=forms.EmailInput(attrs={'class': 'bj-form-control'}),
-        label='Email'
+        label='Correo electrónico'
     )
     password = forms.CharField(
         widget=forms.PasswordInput(attrs={'class': 'bj-form-control', 'autocomplete': 'new-password'}),
@@ -149,7 +149,7 @@ class ReenviarVerificacionForm(forms.Form):
             'class': 'form-control',
             'placeholder': 'tu@email.com'
         }),
-        label='Email'
+        label='Correo electrónico'
     )
     
     def clean_email(self):
@@ -178,7 +178,7 @@ class PasswordResetRequestForm(forms.Form):
             'placeholder': 'Ingrese su número de identificación',
             'autocomplete': 'off'
         }),
-        label='Número de Identificación'
+        label='Número de identificación'
     )
 
     def clean_numero_identificacion(self):
@@ -218,7 +218,7 @@ class PasswordResetRequestForm(forms.Form):
 class SetNewPasswordForm(forms.Form):
     """Formulario para establecer nueva contraseña"""
     password1 = forms.CharField(
-        label='Nueva Contraseña',
+        label='Nueva contraseña',
         widget=forms.PasswordInput(attrs={
             'class': 'form-control',
             'placeholder': 'Ingrese su nueva contraseña',
@@ -229,7 +229,7 @@ class SetNewPasswordForm(forms.Form):
     )
     
     password2 = forms.CharField(
-        label='Confirmar Contraseña',
+        label='Confirmar contraseña',
         widget=forms.PasswordInput(attrs={
             'class': 'form-control',
             'placeholder': 'Confirme su nueva contraseña',
@@ -279,4 +279,3 @@ class SetNewPasswordForm(forms.Form):
             self.user.save()
             return self.user
         return None
-

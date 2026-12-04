@@ -46,8 +46,8 @@ class Color(AtributoProducto):
 
 class Categoria(AtributoProducto):
     class Meta:
-        verbose_name = "Categoria"
-        verbose_name_plural = "Categorias"
+        verbose_name = "Categoría"
+        verbose_name_plural = "Categorías"
         db_table = "Categorias"
 
 class Marca(AtributoProducto):
@@ -69,21 +69,21 @@ class Promocione(models.Model):
         ("sin descuento", "Sin Descuento")
     ]
 
-    tipo_descuento = models.CharField(max_length=40, choices=TIPO_DESCUENTOS, verbose_name="Tipo de Descuento")
-    valor_descuento = models.PositiveIntegerField(verbose_name="valor_descuento")
+    tipo_descuento = models.CharField(max_length=40, choices=TIPO_DESCUENTOS, verbose_name="Tipo de descuento")
+    valor_descuento = models.PositiveIntegerField(verbose_name="Valor del descuento")
     descripcion = models.TextField(max_length=150, blank=True, verbose_name="Descripción")
-    fecha_inicio = models.DateField(verbose_name="Fecha Inicio")
-    fecha_fin = models.DateField(verbose_name="Fecha Fin")
+    fecha_inicio = models.DateField(verbose_name="Fecha de inicio")
+    fecha_fin = models.DateField(verbose_name="Fecha de finalización")
 
     class Meta:
-        verbose_name = "Promocion"
+        verbose_name = "Promoción"
         verbose_name_plural = "Promociones"
         db_table = "Promociones"
 
 class Producto(models.Model):
 
     ESTADOS = [
-        ("Si", "Si"),
+        ("Si", "Sí"),
         ("No", "No")
     ]
 
@@ -94,15 +94,15 @@ class Producto(models.Model):
     descripcion = models.TextField(max_length=200, verbose_name="Descripción", blank=True)
     cantidad = models.PositiveIntegerField(verbose_name="Cantidad")
     # La cantidad reservada para evitar overselling
-    cantidad_reservada = models.PositiveIntegerField(default=0, verbose_name='Cantidad_Reservada')
+    cantidad_reservada = models.PositiveIntegerField(default=0, verbose_name='Cantidad reservada')
     precio_unitario = models.DecimalField(max_digits=12, decimal_places=2,verbose_name="Precio")
-    precio_mayorista = models.DecimalField(max_digits=12, decimal_places=2, verbose_name='Precio_Mayorista')
+    precio_mayorista = models.DecimalField(max_digits=12, decimal_places=2, verbose_name='Precio mayorista')
     categoria = models.ForeignKey(Categoria, on_delete=models.PROTECT)
     tipo = models.ForeignKey(Tipo, on_delete=models.SET_NULL, null=True)
     talla = models.ForeignKey(Talla, on_delete=models.SET_NULL, null=True)
     marca = models.ForeignKey(Marca, on_delete=models.SET_NULL, null=True)
     color = models.ForeignKey(Color, on_delete=models.SET_NULL, null=True)
-    pagina_principal = models.CharField(choices=ESTADOS, verbose_name="Pagina Principal", max_length=10, default="No")
+    pagina_principal = models.CharField(choices=ESTADOS, verbose_name="Página principal", max_length=10, default="No")
     fecha_creacion = models.DateTimeField(default=timezone.now, verbose_name="Fecha de Creación")
     fecha_actualizacion = models.DateTimeField(auto_now=True, verbose_name="Fecha de Actualización")
     
@@ -154,7 +154,7 @@ class OverwriteStorage(FileSystemStorage):
 class Imagen(models.Model):
 
     ESTADOS = [
-        ("Si", "Si"),
+        ("Si", "Sí"),
         ("No", "No")
     ]
 

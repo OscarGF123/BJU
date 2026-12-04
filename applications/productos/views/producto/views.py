@@ -48,7 +48,7 @@ class ListarProducto(AdminRequiredMixin, ListView):
         context['formulario'] = ProductoForm()
         context['formularios'] = {
             'categoria':json.dumps({
-                "nombre": "Categoria",
+                "nombre": "Categoría",
                 "formulario": str(CategoriaForm()),
                 "url": str(reverse_lazy("productos:crear_categoria"))
             }),
@@ -113,7 +113,7 @@ class CrearProducto(AdminRequiredMixin, VistaBaseCrear):
                     'status': 'error',
                     'type': 'form_invalid',
                     'errors': {
-                        'Cargar Imagen': ['Para publicar este producto a la pagina principal debe relacionarse por lo menos una imagen al mismo.']
+                        'Cargar imagen': ['Para publicar este producto en la página principal, debes asociarle al menos una imagen.']
                     }
                 }, status=400)
         
@@ -123,7 +123,7 @@ class CrearProducto(AdminRequiredMixin, VistaBaseCrear):
                     'status': 'error',
                     'type': 'form_invalid',
                     'errors': {
-                        'Portada imagen': ['No existe ninguna portada para esta imagen del producto. Elije la opción "Si" para el <b>campo portada</b>.']
+                        'Imagen de portada': ['No hay ninguna imagen de portada para este producto. Elige la opción "Sí" en el campo «Portada».']
                     }
                 }, status=400)
 

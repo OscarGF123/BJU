@@ -8,14 +8,14 @@ import uuid
 class TipoIdentificacion(models.Model):
 
     nombre = models.CharField(max_length=100, verbose_name="Tipo de Identificación", unique=True)
-    codigo = models.CharField(max_length=10, verbose_name="Codigo")
+    codigo = models.CharField(max_length=10, verbose_name="Código")
 
     def __str__(self):
         return self.codigo
 
     class Meta:
-        verbose_name = "Tipo_identificacion"
-        verbose_name_plural = "Tipos_identificacione"
+        verbose_name = "Tipo de identificación"
+        verbose_name_plural = "Tipos de identificación"
         db_table = "tipos_identificacion"
 
 class Usuario(AbstractUser):
@@ -30,9 +30,9 @@ class Usuario(AbstractUser):
 
     # Campos obligatorios para todos los usuarios
     rol = models.CharField(max_length=50, choices=ROLES, default='cliente', verbose_name="Rol")
-    tipo_identificacion = models.ForeignKey(TipoIdentificacion, on_delete=models.PROTECT, verbose_name="TIpo de identificacion")
-    numero_identificacion = models.CharField(max_length=20, verbose_name="Numero de identificación", unique=True)
-    conf_contrasena = models.CharField(max_length=128, verbose_name="Confitmar contraseña", null=True)
+    tipo_identificacion = models.ForeignKey(TipoIdentificacion, on_delete=models.PROTECT, verbose_name="Tipo de identificación")
+    numero_identificacion = models.CharField(max_length=20, verbose_name="Número de identificación", unique=True)
+    conf_contrasena = models.CharField(max_length=128, verbose_name="Confirmar contraseña", null=True)
     fecha_registro = models.DateTimeField(default=timezone.now, verbose_name="Fecha de registro")
     telefono = models.CharField(max_length=120, verbose_name="Teléfono", null=True, blank=True)
 
@@ -47,7 +47,7 @@ class Usuario(AbstractUser):
 
     # Campos especificos para administadores
     nivel_admin = models.IntegerField(null=True, blank=True, verbose_name="Nivel de administrador")
-    modulos_acceso = models.JSONField(default=list, blank=True, verbose_name="Modulos de acceso")
+    modulos_acceso = models.JSONField(default=list, blank=True, verbose_name="Módulos de acceso")
 
     # Campos para activación
     is_verified = models.BooleanField(default=False, verbose_name="Cuenta verificada")
@@ -121,5 +121,4 @@ class Usuario(AbstractUser):
         if not self.username and self.email:
             self.username = self.email 
         super().save(*args, **kwargs)
-
 

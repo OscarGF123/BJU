@@ -24,5 +24,5 @@ def retornar_url_ngrok(request):
         })
     except Exception as e:
         return JsonResponse({"status": "error", 
-                             "message": "ocurrio un error inesperado al intentar retornar la url de ngrok"
+                             "message": "Ocurrió un error inesperado al intentar devolver la URL de ngrok."
                              }, status=500)

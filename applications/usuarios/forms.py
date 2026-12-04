@@ -15,7 +15,7 @@ class TipoIdentificacionForm(forms.ModelForm):
     codigo = forms.CharField(
         max_length=150,
         widget=forms.TextInput(attrs={'class': 'bj-form-control'}),
-        label='Codigo'
+        label='Código'
     )
     class Meta:
         model = TipoIdentificacion
@@ -41,7 +41,7 @@ class CrearAdminForm(forms.Form):
     )
     email = forms.EmailField(
         widget=forms.EmailInput(attrs={'class': 'bj-form-control'}),
-        label='Email'
+        label='Correo electrónico'
     )
     password = forms.CharField(
         widget=forms.PasswordInput(attrs={'class': 'bj-form-control'}),
@@ -61,12 +61,12 @@ class CrearAdminForm(forms.Form):
     tipo_identificacion = forms.ModelChoiceField(
         queryset=TipoIdentificacion.objects.all(),
         widget=forms.Select(attrs={'class': 'bj-form-control'}),
-        label='Tipo de Identificación'
+        label='Tipo de identificación'
     )
     numero_identificacion = forms.CharField(
         max_length=20,
         widget=forms.TextInput(attrs={'class': 'bj-form-control'}),
-        label='Número de Identificación'
+        label='Número de identificación'
     )
     telefono = forms.CharField(
         max_length=15,
@@ -76,7 +76,7 @@ class CrearAdminForm(forms.Form):
     nivel_admin = forms.ChoiceField(
         choices=[(1, 'Básico'), (2, 'Intermedio'), (3, 'Avanzado')],
         widget=forms.Select(attrs={'class': 'bj-form-control'}),
-        label='Nivel de Administrador'
+        label='Nivel de administrador'
     )
 
 
@@ -120,7 +120,7 @@ class ModificarPerfilForm(forms.ModelForm):
     tipo_identificacion = forms.ModelChoiceField(
         queryset=TipoIdentificacion.objects.all(),
         widget=forms.Select(attrs={'class': 'bj-form-control'}),
-        label='Tipo de Identificación',
+        label='Tipo de identificación',
     )
     fecha_nacimiento = forms.DateField(
         required=False,
@@ -128,7 +128,7 @@ class ModificarPerfilForm(forms.ModelForm):
             attrs={'class': 'bj-form-control', 'type': 'date'},
             format='%Y-%m-%d',
         ),
-        label='Fecha de Nacimiento',
+        label='Fecha de nacimiento',
     )
 
     class Meta:
@@ -140,10 +140,10 @@ class ModificarPerfilForm(forms.ModelForm):
         ]
         labels = {
             'username': 'Usuario',
-            'email': 'Email',
+            'email': 'Correo electrónico',
             'first_name': 'Nombre',
             'last_name': 'Apellido',
-            'numero_identificacion': 'Número de Identificación',
+            'numero_identificacion': 'Número de identificación',
             'telefono': 'Teléfono',
             'direccion': 'Dirección',
         }

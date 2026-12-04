@@ -23,25 +23,25 @@
                         {% endif %}
                         
                         <p class="text-muted">
-                            Ingresa tu email para recibir un nuevo enlace de verificación.
+                            Ingresa tu correo electrónico para recibir un nuevo enlace de verificación.
                         </p>
                         
                         <form method="post">
                             {% csrf_token %}
                             <div class="mb-3">
-                                <label for="{{ form.email.id_for_label }}" class="form-label">Email:</label>
+                                <label for="{{ form.email.id_for_label }}" class="form-label">Correo electrónico:</label>
                                 {{ form.email }}
                                 {% if form.email.errors %}
                                     <div class="text-danger small">{{ form.email.errors.0 }}</div>
                                 {% endif %}
                             </div>
                             <button type="submit" class="btn btn-primary w-100">
-                                Reenviar Email de Verificación
+                                Reenviar correo de verificación
                             </button>
                         </form>
                         
                         <div class="text-center mt-3">
-                            <a href="{% url 'login:login' %}">Volver al Login</a>
+                            <a href="{% url 'login:login' %}">Volver al inicio de sesión</a>
                         </div>
                     </div>
                 </div>

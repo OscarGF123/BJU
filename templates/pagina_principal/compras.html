@@ -58,12 +58,12 @@
 
                         <div class="compra-info">
                             {% if compra.total_items > 1 %}
-                                <p class="compra-nombre">{{ compra.producto_nombre }} y {{compra.total_items}} productos mas...</p>
+                                <p class="compra-nombre">{{ compra.producto_nombre }} y {{compra.total_items}} productos más...</p>
                             {% else %}
                                 <p class="compra-nombre">{{ compra.producto_nombre }}</p>
                             {% endif %}
                             
-                            <p class="compra-detalle">{{ compra.total_items }} unds</p>
+                            <p class="compra-detalle">{{ compra.total_items }} unidades</p>
                             <p class="compra-precio">${{ compra.total|intcomma }}</p>
                         </div>
 
@@ -210,7 +210,7 @@
                             <img src="/media/${esc(p.imagen)}" alt="${esc(p.nombre)}">
                             <div>
                                 <p class="mc-producto-nombre">${esc(p.nombre)}</p>
-                                <p class="mc-producto-detalle">Talla ${esc(p.talla)} · ${esc(p.cantidad)} unds · ${formatoCOP(p.precio_unitario)} c/u</p>
+                                <p class="mc-producto-detalle">Talla ${esc(p.talla)} · ${esc(p.cantidad)} unidades · ${formatoCOP(p.precio_unitario)} c/u</p>
                             </div>
                             <span class="mc-producto-precio">${formatoCOP(p.subtotal)}</span>
                         </div>`).join('') +

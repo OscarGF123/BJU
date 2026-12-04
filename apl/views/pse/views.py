@@ -40,5 +40,4 @@ class EpaycoView(View):
                 return JsonResponse({"status": "error", "message": "El webhook no proviene de ePayco"}, status=500)
         except Exception as e:
 
-            return JsonResponse({"status": "error", "message": f"Ocurrio un error en la validacion del webhook de ePayco {e}"}, status=500)
-
+            return JsonResponse({"status": "error", "message": f"Ocurrió un error al validar el webhook de ePayco: {e}"}, status=500)

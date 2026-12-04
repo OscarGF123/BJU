@@ -79,14 +79,14 @@ class AgregarItem(View):
             return JsonResponse({
                 'status': 'error',
                 'type_error': 'of_stock',
-                'message': 'Este producto esta fuera de stock'
+                'message': 'Este producto está agotado.'
             })
 
         # Verificar si el usuario esta logueado
         if not request.user.is_authenticated:
             # request.session['carrito'] = []
             # request.session.modified = True
-            # return JsonResponse({'status': 'error', 'type_error': 'out_of_stock', 'message': 'Este producto en la talla seleccionada esta fuera de stock'})
+            # return JsonResponse({'status': 'error', 'type_error': 'out_of_stock', 'message': 'Este producto en la talla seleccionada está agotado.'})
             # Se crea un carrito vacio si no existe
             if 'carrito' not in request.session:
                 request.session['carrito'] = []
@@ -104,7 +104,7 @@ class AgregarItem(View):
             # Verifica si se puede agregar un producto mas al carrito
             if verificar_item_session and (verificar_item_session['cantidad'] + 1) > producto.cantidad:
 
-                return JsonResponse({'status': 'error', 'type_error': 'out_of_stock', 'message': 'Este producto en la talla seleccionada esta fuera de stock'})
+                return JsonResponse({'status': 'error', 'type_error': 'out_of_stock', 'message': 'Este producto en la talla seleccionada está agotado.'})
             item = {}
 
             # Si el producto ya esta en el carrito entonces incrementar la cantidad en 1
@@ -178,7 +178,7 @@ class AgregarItem(View):
                 }
                 return JsonResponse(response)
             elif verificar_item.exists() and (verificar_item.first().cantidad + 1) > producto.cantidad:
-                return JsonResponse({'status': 'error', 'type_error': 'out_of_stock', 'message': 'Este producto en la talla seleccionada esta fuera de stock'})
+                return JsonResponse({'status': 'error', 'type_error': 'out_of_stock', 'message': 'Este producto en la talla seleccionada está agotado.'})
 
             carrito, _ = CarritoCompras.objects.get_or_create(usuario_id=usuario_id)
             new_item = ItemsCarritoCompras.objects.create(carrito_compra_id=carrito, producto_id=producto)
@@ -416,7 +416,7 @@ def seleccionar_item(request):
 
         if item_id is None and seleccionado is None:
 
-            return JsonResponse({'status': 'error', 'type': 'arguments_not_found', 'message': "No se ha seleccionado ningun producto"})
+            return JsonResponse({'status': 'error', 'type': 'arguments_not_found', 'message': "No se ha seleccionado ningún producto."})
 
         for i, v in enumerate(carrito_compras_session):
             if v['producto_id'] == item_id:
@@ -455,7 +455,7 @@ def seleccionar_item(request):
 
     if item_id is None and seleccionado is None:
         
-        return JsonResponse({'status': 'error', 'type': 'arguments_not_found', 'message': "No se ha seleccionado ningun producto."})
+        return JsonResponse({'status': 'error', 'type': 'arguments_not_found', 'message': "No se ha seleccionado ningún producto."})
 
     items = ItemsCarritoCompras.objects.filter(carrito_compra_id__usuario_id=request.user.id, id=item_id)
 

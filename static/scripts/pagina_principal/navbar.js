@@ -345,7 +345,7 @@ let eliminarItem = (id, nombre)=>{
                 Swal.fire({
                 icon: "error",
                 title: "Oops...",
-                text: `Ocurrio un error inesperado ${error}`,
+                text: `Ocurrió un error inesperado: ${error}`,
                 });
             })
         }

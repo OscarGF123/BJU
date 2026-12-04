@@ -362,7 +362,7 @@ function editar() {
                 icon: 'error'
             })
         } else {
-            console.log('Ocurrio un error en el backend');
+            console.log('Ocurrió un error en el backend');
         }
     })
     .catch(error => {

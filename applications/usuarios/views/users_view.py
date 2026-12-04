@@ -33,8 +33,8 @@ class ListarUsuarios(ListView):
         }
         # campos de la tabla
         context['campos'] =  [
-            'id', 'Usuario', 'email', 'Nombre', 'Apellido', 'Tipo Identificación', 'Numero Identificación',
-            'Dirección', 'Fecha de Nacimiento', 'Rol', 'Fecha de registro', 'Activo','Historial de Compras', 'Nivel de admin', 'Modulos de acceso'
+            'id', 'Usuario', 'Correo electrónico', 'Nombre', 'Apellido', 'Tipo de identificación', 'Número de identificación',
+            'Dirección', 'Fecha de nacimiento', 'Rol', 'Fecha de registro', 'Activo', 'Historial de compras', 'Nivel de administrador', 'Módulos de acceso'
         ] 
         context["url_crear"] = reverse_lazy("usuarios:crear_usuario")
 

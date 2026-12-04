@@ -162,13 +162,13 @@ class RegistroView(FormView):
         if not email_sent:
             messages.warning(
                 self.request,
-                'Cuenta creada, pero hubo un problema enviando el email de verificación. Intenta solicitar un nuevo email.'
+                'La cuenta se creó, pero ocurrió un problema al enviar el correo de verificación. Intenta solicitar otro.'
             )
         
         if self.request.headers.get('X-Requested-With') == 'XMLHttpRequest':
             return JsonResponse({
                 'status': 'success',
-                'message': 'Cuenta creada. Revisa tu email para activarla.',
+                'message': 'La cuenta se creó. Revisa tu correo electrónico para activarla.',
                 'redirect_url': str(self.success_url),
                 'email': usuario.email
             })
@@ -277,14 +277,14 @@ class ReenviarVerificacionView(FormView):
             if not email_sent:
                 messages.error(
                     self.request,
-                    'Error enviando el email. Intenta más tarde.'
+                    'Ocurrió un error al enviar el correo. Inténtalo más tarde.'
                 )
                 
         except Usuario.DoesNotExist:
             # Por seguridad, no revelar si el email existe
             messages.success(
                 self.request,
-                'Si el email existe y no está verificado, recibirás un nuevo enlace de verificación.'
+                'Si la dirección de correo electrónico existe y no está verificada, recibirás un nuevo enlace de verificación.'
             )
         
         return super().form_valid(form)

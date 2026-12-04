@@ -6,7 +6,7 @@ from django.utils import timezone
 from applications.usuarios.models import Usuario
 from applications.productos.models import Producto
 
-# Numero de dias que tiene el usuario para completar la transaccion
+# Número de días que tiene el usuario para completar la transacción
 DIAS_LIMITE = 2
 
 def expiracion_defecto():
@@ -33,7 +33,7 @@ class Ventas(models.Model):
         ('abandonada', 'Abandonada'),
         ('cancelada', 'Cancelada'),
 
-        ('cobro_sin_generar', 'Validacion de confirmacion de epayco fallida'), # Se recibio una signature diferente a la de epayco
+        ('cobro_sin_generar', 'Falló la validación de confirmación de ePayco'), # Se recibió una firma diferente a la de ePayco
 
         # Otros estados propios
         ('expirado',   'Expirado'),     # ⌛ no pagó a tiempo
@@ -41,14 +41,14 @@ class Ventas(models.Model):
         ('desconocido', 'Desconocido')
     ]
     usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE)
-    metodo_pago = models.CharField(max_length=150, verbose_name="Metodo de pago", default="por_definir")
+    metodo_pago = models.CharField(max_length=150, verbose_name="Método de pago", default="por_definir")
     # Este campo es usado para identificar un link de cobro de Epayco 
     referencia_pago = models.CharField(max_length=150, verbose_name="Referencia de pago")
-    link_cobro = models.CharField(max_length=300,default=None, verbose_name='Link de Cobro', null=True)
+    link_cobro = models.CharField(max_length=300,default=None, verbose_name='Enlace de cobro', null=True)
     numero_guia = models.CharField(max_length=105, null=True, unique=True)
     subtotal = models.DecimalField(max_digits=12, decimal_places=2, verbose_name="Subtotal", default=0)
     total = models.DecimalField(max_digits=12, decimal_places=2, verbose_name="Total", default=0)
-    descuento = models.DecimalField(max_digits=12, decimal_places=2, verbose_name="Total", default=0)
+    descuento = models.DecimalField(max_digits=12, decimal_places=2, verbose_name="Descuento", default=0)
     estado_venta = models.CharField(max_length=150, choices=ESTADOS, verbose_name="Estado de pago")
     fecha_creacion = models.DateTimeField(default=timezone.now, verbose_name="Fecha de Creación")
     fecha_actualizacion = models.DateTimeField(auto_now=True, verbose_name="Fecha de Actualización")
@@ -71,6 +71,6 @@ class ItemsVentas(models.Model):
     precio_total = models.DecimalField(max_digits=12, decimal_places=2, verbose_name="Precio Total")
 
     class Meta:
-        verbose_name = "Item de la Venta"
-        verbose_name_plural = "Items de la Venta"
+        verbose_name = "Artículo de la venta"
+        verbose_name_plural = "Artículos de la venta"
         db_table = "ItemsVentas"

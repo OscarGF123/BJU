@@ -88,7 +88,7 @@ class IniciarPago(View, LoginRequiredMixin):
                 return JsonResponse({
                     'status': "error", 
                     "type": "unselected_items", 
-                    'message': "No existe ningun item seleccionado, por favor, seleccione por lo menos 1"
+                    'message': "No existe ningún artículo seleccionado. Selecciona al menos uno."
                     })
 
             # Reservar los productos seleccionados:

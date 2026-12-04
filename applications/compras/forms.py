@@ -101,14 +101,14 @@ class VentaForm(ModelForm):
 
         labels = {
             "usuario": "Usuario",
-            "metodo_pago": "Metodo de Pago",
-            "referencia_pago": "Referencia de Pago",
-            "link_cobro": "Link de Cobro",
+            "metodo_pago": "Método de pago",
+            "referencia_pago": "Referencia de pago",
+            "link_cobro": "Enlace de cobro",
             "subtotal": "Subtotal",
             "total": "Total",
             "descuento": "Descuento",
-            "estado_venta": "Estado de Venta",
-            "numero_guia": "Numero de Guía"
+            "estado_venta": "Estado de venta",
+            "numero_guia": "Número de guía"
         }
 
     def __init__(self, *args, **kwargs):
