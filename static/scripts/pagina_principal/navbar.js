@@ -171,17 +171,6 @@ function typeWriter(element, text, speed = 100) {
     type();
 }
 
-// Inicializar efectos cuando la página carga
-window.addEventListener('load', function() {
-    // Pequeño delay para que se vea el efecto
-    setTimeout(() => {
-        const heroTitle = document.querySelector('.hero-title');
-        if (heroTitle) {
-                typeWriter(heroTitle, 'BOX JEANS URBAN', 150);
-        }
-    }, 500);
-});
-
 
 
 let showCart = () => {
