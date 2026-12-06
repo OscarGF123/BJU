@@ -161,6 +161,7 @@
 }
 
 .boxjeans-dashboard .bj-brand .bj-name {
+   text-decoration: none;
    font-size: 1.4rem !important;
    font-weight: 700 !important;
    background: linear-gradient(45deg, var(--bj-primary-color), var(--bj-secondary-color)) !important;

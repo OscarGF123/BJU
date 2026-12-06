@@ -137,6 +137,11 @@ AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
+    
+    {'NAME': 'applications.usuarios.validators.MayusculaValidator'},
+    {'NAME': 'applications.usuarios.validators.MinusculaValidator'},
+    {'NAME': 'applications.usuarios.validators.NumeroValidator'},
+    {'NAME': 'applications.usuarios.validators.CaracterEspecialValidator'},
 ]
 
 

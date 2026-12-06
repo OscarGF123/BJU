@@ -128,6 +128,9 @@
 
     .bju-social-links {
         justify-content: center !important;
+        align-items: center;
+        gap: 1rem;
+        display: flex;  
     }
 
     .bju-footer-bottom {

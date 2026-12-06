@@ -1,5 +1,5 @@
 from django import forms
-from django.contrib.auth import get_user_model
+from django.contrib.auth import get_user_model, password_validation
 from django.core.exceptions import ValidationError
 
 from applications.usuarios.models import Usuario, TipoIdentificacion
@@ -141,6 +141,15 @@ class RegistroForm(forms.ModelForm):
             })
 
         return cleaned_data
+
+    def _post_clean(self):
+        super()._post_clean()
+        password = self.cleaned_data.get('password')
+        if password:
+            try:
+                password_validation.validate_password(password, self.instance)
+            except ValidationError as error:
+                self.add_error('password', error)
 
 
 class ReenviarVerificacionForm(forms.Form):

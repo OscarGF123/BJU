@@ -1,7 +1,8 @@
 # applications/usuarios/forms.py
 from django import forms
-
+from django.contrib.auth import password_validation
 from django.core.exceptions import ValidationError
+
 from .models import Usuario, TipoIdentificacion
 from applications.login.forms import RegistroForm
 
@@ -46,7 +47,6 @@ class CrearAdminForm(forms.Form):
     password = forms.CharField(
         widget=forms.PasswordInput(attrs={'class': 'bj-form-control'}),
         label='Contraseña',
-        min_length=8
     )
     first_name = forms.CharField(
         max_length=30,
@@ -92,6 +92,29 @@ class CrearAdminForm(forms.Form):
             raise ValidationError('Este número de identificación ya está registrado')
         return numero
 
+    def clean(self):
+        cleaned_data = super().clean()
+        password = cleaned_data.get('password')
+        conf_contrasena = cleaned_data.get('conf_contrasena')
+
+        # Solo validamos si escribió algo en cualquiera de los dos
+        if password or conf_contrasena:
+            if password != conf_contrasena:
+                self.add_error('conf_contrasena', 'Las contraseñas no coinciden')
+            else:
+                try:
+                    password_validation.validate_password(password, self.instance)
+                except ValidationError as e:
+                    self.add_error('password', e)
+    def _post_clean(self):
+        super()._post_clean()
+        password = self.cleaned_data.get('password')
+        if password:
+            try:
+                password_validation.validate_password(password, self.instance)
+            except ValidationError as error:
+                self.add_error('password', error)
+
 from django import forms
 from django.contrib.auth import password_validation
 from django.core.exceptions import ValidationError
@@ -100,7 +123,6 @@ class ModificarPerfilForm(forms.ModelForm):
 
     password = forms.CharField(
         required=False,
-        min_length=8,
         widget=forms.PasswordInput(attrs={
             'class': 'bj-form-control',
             'autocomplete': 'new-password',
@@ -202,3 +224,12 @@ class ModificarPerfilForm(forms.ModelForm):
         if commit:
             usuario.save()
         return usuario
+    
+    def _post_clean(self):
+        super()._post_clean()
+        password = self.cleaned_data.get('password')
+        if password:
+            try:
+                password_validation.validate_password(password, self.instance)
+            except ValidationError as error:
+                self.add_error('password', error)
