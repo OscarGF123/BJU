@@ -5,8 +5,9 @@ from applications.common.mixins import AdminRequiredMixin
 from applications.common.views import VistaBaseCrear, VistaBaseEditar, VistaBaseEliminar
 from applications.productos.models import Categoria
 from applications.productos.forms import CategoriaForm
+from applications.productos.reportes import ExportarReporteMixin
 
-class ListarCategoria(AdminRequiredMixin, ListView):
+class ListarCategoria(AdminRequiredMixin, ExportarReporteMixin, ListView):
 
     model = Categoria
     template_name = "gestion/listar_base.html"

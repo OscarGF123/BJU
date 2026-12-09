@@ -7,8 +7,9 @@ from applications.envios.models import Pedido
 from applications.epayco.models import Ventas
 from applications.compras.forms import VentaForm
 from applications.envios.services import iniciar_trackeo
+from applications.productos.reportes import ExportarReporteMixin
 
-class ListarVenta(AdminRequiredMixin, ListView):
+class ListarVenta(AdminRequiredMixin, ExportarReporteMixin, ListView):
 
     model = Ventas
     template_name = "gestion/listar_base.html"

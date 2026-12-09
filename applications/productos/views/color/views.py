@@ -5,8 +5,9 @@ from applications.common.mixins import AdminRequiredMixin
 from applications.common.views import VistaBaseCrear, VistaBaseEditar, VistaBaseEliminar
 from applications.productos.models import Color
 from applications.productos.forms import ColorForm
+from applications.productos.reportes import ExportarReporteMixin
 
-class ListarColor(AdminRequiredMixin, ListView):
+class ListarColor(AdminRequiredMixin, ExportarReporteMixin, ListView):
 
     model = Color
     template_name = "gestion/listar_base.html"

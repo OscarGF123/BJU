@@ -11,6 +11,7 @@ from applications.productos.forms import ColorForm, NombreForm, TallaForm, Marca
 from applications.common.mixins import AdminRequiredMixin
 from applications.productos.models import Producto, Imagen
 from applications.productos.forms import ProductoForm, ImagenForm, ImagenFormEdicion
+from applications.productos.reportes import ExportarReporteMixin
 from config.settings import MEDIA_URL
 
 ImagenFormSet = inlineformset_factory(
@@ -24,7 +25,7 @@ ImagenFormSet = inlineformset_factory(
     validate_max=False
 )
 
-class ListarProducto(AdminRequiredMixin, ListView):
+class ListarProducto(AdminRequiredMixin, ExportarReporteMixin, ListView):
 
     model = Producto
     template_name = "gestion/producto.html"

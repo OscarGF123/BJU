@@ -4,8 +4,9 @@ from django.views.generic import ListView
 from applications.common.views import VistaBaseCrear, VistaBaseEditar, VistaBaseEliminar
 from applications.productos.models import Tipo
 from applications.productos.forms import TipoForm
+from applications.productos.reportes import ExportarReporteMixin
 
-class ListarTipo(ListView):
+class ListarTipo(ExportarReporteMixin, ListView):
 
     model = Tipo
     template_name = "gestion/listar_base.html"

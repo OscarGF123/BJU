@@ -17,5 +17,9 @@ gunicorn
 Pillow
 
 # Libreria para ejecutar tareas en segundom plano
-celery
+celery[redis]
 redis
+packaging
+
+openpyxl
+reportlab

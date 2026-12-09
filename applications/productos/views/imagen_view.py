@@ -9,8 +9,9 @@ from applications.common.mixins import AdminRequiredMixin
 from applications.common.views import VistaBaseCrear, VistaBaseEditar, VistaBaseEliminar
 from applications.productos.models import Imagen
 from applications.productos.forms import ImagenForm
+from applications.productos.reportes import ExportarReporteMixin
 
-class ListarImagen(AdminRequiredMixin, ListView):
+class ListarImagen(AdminRequiredMixin, ExportarReporteMixin,  ListView):
 
     model = Imagen
     template_name = "gestion/listar_base.html"

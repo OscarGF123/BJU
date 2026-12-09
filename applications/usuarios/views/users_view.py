@@ -7,12 +7,13 @@ from django.views.generic import ListView
 from django.core.serializers.json import DjangoJSONEncoder
 
 from applications.common.views import VistaBaseCrear, VistaBaseEditar, VistaBaseEliminar, get_display_data
+from applications.productos.reportes import ExportarReporteMixin
 from applications.usuarios.forms import RegistroForm, UsuarioForm
 from applications.usuarios.models import Usuario
 from applications.usuarios.forms import TipoIdentificacionForm
 from applications.usuarios.forms import UsuarioForm
 
-class ListarUsuarios(ListView):
+class ListarUsuarios(ExportarReporteMixin, ListView):
     template_name = "gestion/usuarios.html"
     model = Usuario
 

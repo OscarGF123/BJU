@@ -41,13 +41,8 @@ class Usuario(AbstractUser):
     direccion = models.CharField(max_length=120, verbose_name="Dirección")
     fecha_nacimiento = models.DateField(null=True, blank=True, verbose_name="Fecha de nacimiento")
 
-    # Campos especificos para clientes (null=True para no afectar otros roles)
-    preferencias = models.JSONField(default=dict, blank=True, verbose_name="Preferencias")
-    historial_compras = models.JSONField(default=list, blank=True, verbose_name="Historial de compras")
-
     # Campos especificos para administadores
     nivel_admin = models.IntegerField(null=True, blank=True, verbose_name="Nivel de administrador")
-    modulos_acceso = models.JSONField(default=list, blank=True, verbose_name="Módulos de acceso")
 
     # Campos para activación
     is_verified = models.BooleanField(default=False, verbose_name="Cuenta verificada")

@@ -4,8 +4,9 @@ from django.views.generic import DetailView
 from applications.common.views import VistaBaseCrear, VistaBaseEditar, VistaBaseEliminar
 from applications.productos.models import ImagenProducto
 from applications.productos.forms import ImagenProductoForm
+from applications.productos.reportes import ExportarReporteMixin
 
-class ListarImagenProducto(DetailView):
+class ListarImagenProducto(ExportarReporteMixin, DetailView):
 
     model = ImagenProducto
     template_name = "gestion/listar_base.html"

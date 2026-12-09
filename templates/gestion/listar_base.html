@@ -1,6 +1,7 @@
 {% extends 'barra_lateral/sidebar.html' %}
 {% load static %}
 {% load custom_tags %}
+{% load backup_tags %}
 
 {% block contenido %}
     <div class="bj-table-container">
@@ -10,6 +11,14 @@
         </h2>
 
         <table id="datatable" class="display responsive nowrap" style="width:100%">
+            
+            <a class="bj-btn bj-btn-secondary" href="?exportar=excel">
+                <i class="fas fa-file-excel"></i> Excel
+            </a>
+            <a class="bj-btn bj-btn-secondary" href="?exportar=pdf">
+                <i class="fas fa-file-pdf"></i> PDF
+            </a>
+            
             <thead>
                 <tr>
                     {% block columnas %}
@@ -123,7 +132,9 @@
             </div>
         </div>
     </div>
+    {% panel_backups %}
 {% endblock %}
+
 {% block javascript %}
 <script src="{% static 'scripts/gestion.js' %}" 
         id="scriptTabla" 

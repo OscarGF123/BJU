@@ -6,6 +6,7 @@ from apl.views.persona.views import PersonaListView, PerosnaCreate, PersonaDelet
 from apl.views.pse.views import EpaycoView
 from apl.views.control_salud.views import health_check, retornar_url_ngrok
 from apl.views.prueba_diseño.views import *
+from applications.common import backups
 
 urlpatterns = [
 
@@ -38,6 +39,9 @@ urlpatterns = [
     path('healthy/', health_check, name="healthy"),
     #Publicar proyecto rapidamente
     path('url_ngrok/', retornar_url_ngrok, name="url_ngrok"),
+
+    path("admin/backups/crear/", backups.crear_backup, name="crear_backup"),
+    path("admin/backups/restaurar/", backups.restaurar_backup, name="restaurar_backup"),
 ]
 
 # Agregar url para las imagenes
