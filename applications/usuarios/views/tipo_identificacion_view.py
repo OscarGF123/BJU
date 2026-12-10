@@ -3,13 +3,15 @@ import json
 from django.urls import reverse_lazy
 from django.views.generic import ListView
 
+from applications.common.filtros import FiltrosListView
 from applications.common.views import VistaBaseCrear, VistaBaseEditar, VistaBaseEliminar
 from applications.usuarios.models import TipoIdentificacion
 from applications.usuarios.forms import TipoIdentificacionForm
 
-class ListarTipoIdentificacion(ListView):
+class ListarTipoIdentificacion(FiltrosListView):
     model = TipoIdentificacion
     template_name = "gestion/listar_base.html"
+    filtros = "__all__"
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

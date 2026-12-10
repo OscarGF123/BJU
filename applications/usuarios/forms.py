@@ -31,7 +31,7 @@ class UsuarioForm(RegistroForm):
     )
     class Meta(RegistroForm.Meta):
         fields = ['username', 'email', 'first_name', 'last_name', 'tipo_identificacion', 
-                 'numero_identificacion', 'direccion', 'fecha_nacimiento', 'rol', 'is_verified',
+                 'numero_identificacion', 'telefono', 'direccion', 'fecha_nacimiento', 'rol', 'is_verified',
                  'password', 'conf_contrasena']
 
 class CrearAdminForm(forms.Form):

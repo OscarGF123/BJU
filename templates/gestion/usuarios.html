@@ -11,14 +11,11 @@
             <td>{{modelo.last_name}}</td>
             <td>{{modelo.tipo_identificacion}}</td>
             <td>{{modelo.numero_identificacion}}</td>
+            <td>{{modelo.telefono}}</td>
             <td>{{modelo.direccion}}</td>
             <td>{% obtener_atributo modelo "fecha_nacimiento" %}</td>
             <td>{{modelo.rol}}</td>
             <td>{% obtener_atributo modelo "fecha_registro" %}</td>
-            <td>{{modelo.activo}}</td>
-            <td>{{modelo.historial_compras}}</td>
-            <td>{{modelo.nivel_admin}}</td>
-            <td>{{modelo.modulos_acceso}}</td>
             <td>
                 <button class='bj-btn bj-btn-info bj-btn-sm' id="btn-editar" value="{{url_editar}}" data-bs-toggle="modal" data-bs-target="#formModal" title="Editar">
                     <i class="fas fa-edit"></i>

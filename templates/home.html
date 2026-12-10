@@ -168,6 +168,12 @@
                                             <i class="fas fa-box"></i>
                                             <span>Mis compras</span>
                                         </a>
+                                        {% if es_admin %}
+                                            <a href="/admin/listar_productos/" class="user-dropdown-item">
+                                                <i class="fa-solid fa-clipboard"></i>
+                                                <span>Panel de Gestión</span>
+                                            </a>
+                                        {% endif %}
 
                                         <div class="user-dropdown-divider"></div>
 

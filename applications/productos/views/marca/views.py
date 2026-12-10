@@ -6,11 +6,13 @@ from applications.common.mixins import AdminRequiredMixin, ClienteRequiredMixin
 from applications.productos.models import Marca
 from applications.productos.forms import MarcaForm
 from applications.productos.reportes import ExportarReporteMixin
+from applications.common.filtros import FiltrosListView
 
-class ListarMarca(AdminRequiredMixin, ExportarReporteMixin, ListView):
+class ListarMarca(AdminRequiredMixin, ExportarReporteMixin, FiltrosListView):
 
     model = Marca
     template_name = "gestion/listar_base.html"
+    filtros = "__all__"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

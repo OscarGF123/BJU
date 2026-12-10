@@ -5,11 +5,13 @@ from applications.common.views import VistaBaseCrear, VistaBaseEditar, VistaBase
 from applications.productos.models import Tipo
 from applications.productos.forms import TipoForm
 from applications.productos.reportes import ExportarReporteMixin
+from applications.common.filtros import FiltrosListView
 
-class ListarTipo(ExportarReporteMixin, ListView):
+class ListarTipo(ExportarReporteMixin, FiltrosListView):
 
     model = Tipo
     template_name = "gestion/listar_base.html"
+    filtros = "__all__"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

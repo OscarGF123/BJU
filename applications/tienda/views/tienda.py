@@ -15,6 +15,10 @@ class PaginaPrincipal(ListView):
         context['login'] = True if self.request.user.is_authenticated else False
         context['imagen_producto'] = Imagen.objects.all()
         context['cantidad_items'] = ItemsCarritoCompras.objects.filter(carrito_compra_id__usuario_id=self.request.session.get('_auth_user_id'), seleccionado=True).select_related('producto_id').count()
+        usuario = self.request.user
+        context['es_admin'] = usuario.is_authenticated and (
+            usuario.es_administrador or usuario.es_super_administrador
+        )
         return context
     
     def get_queryset(self):

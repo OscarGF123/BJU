@@ -6,6 +6,7 @@ from django.urls import reverse_lazy
 from django.views.generic import ListView
 from django.forms import inlineformset_factory
 
+from applications.common.filtros import FiltrosListView
 from applications.common.views import VistaBaseCrear, VistaBaseEditar, VistaBaseEliminar
 from applications.productos.forms import ColorForm, NombreForm, TallaForm, MarcaForm, CategoriaForm, TipoForm
 from applications.common.mixins import AdminRequiredMixin
@@ -25,10 +26,12 @@ ImagenFormSet = inlineformset_factory(
     validate_max=False
 )
 
-class ListarProducto(AdminRequiredMixin, ExportarReporteMixin, ListView):
+class ListarProducto(AdminRequiredMixin, ExportarReporteMixin, FiltrosListView):
 
     model = Producto
     template_name = "gestion/producto.html"
+    filtros = "__all__"
+    filtros_excluir = ['slug']
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

@@ -6,6 +6,7 @@ from django.urls import reverse_lazy
 from django.views.generic import ListView
 from django.core.serializers.json import DjangoJSONEncoder
 
+from applications.common.filtros import FiltrosListView
 from applications.common.views import VistaBaseCrear, VistaBaseEditar, VistaBaseEliminar, get_display_data
 from applications.productos.reportes import ExportarReporteMixin
 from applications.usuarios.forms import RegistroForm, UsuarioForm
@@ -13,9 +14,10 @@ from applications.usuarios.models import Usuario
 from applications.usuarios.forms import TipoIdentificacionForm
 from applications.usuarios.forms import UsuarioForm
 
-class ListarUsuarios(ExportarReporteMixin, ListView):
+class ListarUsuarios(ExportarReporteMixin, FiltrosListView):
     template_name = "gestion/usuarios.html"
     model = Usuario
+    filtros = ["username", "email", "first_name", "last_name", "tipo_identificacion", "numero_identificacion", "telefono", "direccion", "rol", "fecha_nacimiento",  "fecha_registro"]
 
     def get_context_data(self, **kwargs):
 
@@ -34,8 +36,8 @@ class ListarUsuarios(ExportarReporteMixin, ListView):
         }
         # campos de la tabla
         context['campos'] =  [
-            'id', 'Usuario', 'Correo electrónico', 'Nombre', 'Apellido', 'Tipo de identificación', 'Número de identificación',
-            'Dirección', 'Fecha de nacimiento', 'Rol', 'Fecha de registro', 'Activo', 'Historial de compras', 'Nivel de administrador', 'Módulos de acceso'
+            'id', 'Usuario', 'Correo electrónico', 'Nombre', 'Apellido', 'Tipo de identificación', 'Número de identificación', "telefono",
+            'Dirección', 'Fecha de nacimiento', 'Rol', 'Fecha de registro'
         ] 
         context["url_crear"] = reverse_lazy("usuarios:crear_usuario")
 
@@ -64,8 +66,8 @@ class CrearUsuarios(VistaBaseCrear):
         # Guardar el usuario
         formulario.save()
 
-        campos = ['id', 'username', 'email', 'first_name', 'last_name', 'tipo_identificacion', 'numero_identificacion', 'direccion',
-                  'fecha_nacimiento', 'rol', 'fecha_registro', 'activo', 'historial_compras', 'nivel_admin', 'modulos_acceso']
+        campos = ['id', 'username', 'email', 'first_name', 'last_name', 'tipo_identificacion', 'numero_identificacion', 'telefono', 'direccion',
+                  'fecha_nacimiento', 'rol', 'fecha_registro']
         # Usar model_to_dict que maneja mejor la serialización
         data = get_display_data(formulario)
 
@@ -109,8 +111,8 @@ class EditarUsuario(VistaBaseEditar):
 
         print(f"formulario {formulario}")
 
-        campos = ['id', 'username', 'email', 'first_name', 'last_name', 'tipo_identificacion', 'numero_identificacion', 'direccion',
-                  'fecha_nacimiento', 'rol', 'fecha_registro', 'activo', 'historial_compras', 'nivel_admin', 'modulos_acceso']
+        campos = ['id', 'username', 'email', 'first_name', 'last_name', 'tipo_identificacion', 'numero_identificacion', 'telefono', 'direccion',
+                  'fecha_nacimiento', 'rol', 'fecha_registro']
         # Usar model_to_dict que maneja mejor la serialización
         data = get_display_data(formulario)
         print(data)

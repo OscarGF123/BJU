@@ -41,9 +41,6 @@ class Usuario(AbstractUser):
     direccion = models.CharField(max_length=120, verbose_name="Dirección")
     fecha_nacimiento = models.DateField(null=True, blank=True, verbose_name="Fecha de nacimiento")
 
-    # Campos especificos para administadores
-    nivel_admin = models.IntegerField(null=True, blank=True, verbose_name="Nivel de administrador")
-
     # Campos para activación
     is_verified = models.BooleanField(default=False, verbose_name="Cuenta verificada")
     verification_token = models.UUIDField(default=uuid.uuid4, editable=False, null=True, blank=True)

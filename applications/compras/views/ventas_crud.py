@@ -1,6 +1,7 @@
 from django.urls import reverse_lazy
 from django.views.generic import ListView
 
+from applications.common.filtros import FiltrosListView
 from applications.common.views import VistaBaseCrear, VistaBaseEditar, VistaBaseEliminar
 from applications.common.mixins import AdminRequiredMixin, ClienteRequiredMixin
 from applications.envios.models import Pedido
@@ -9,10 +10,11 @@ from applications.compras.forms import VentaForm
 from applications.envios.services import iniciar_trackeo
 from applications.productos.reportes import ExportarReporteMixin
 
-class ListarVenta(AdminRequiredMixin, ExportarReporteMixin, ListView):
+class ListarVenta(AdminRequiredMixin, ExportarReporteMixin, FiltrosListView):
 
     model = Ventas
     template_name = "gestion/listar_base.html"
+    filtros = "__all__"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

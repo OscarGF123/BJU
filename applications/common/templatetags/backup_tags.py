@@ -8,7 +8,10 @@ register = template.Library()
 @register.inclusion_tag("panel_backup.html", takes_context=True)
 def panel_backups(context):
     request = context["request"]
-    es_admin = request.user.es_super_administrador or request.user.es_administrador
+    usuario = request.user
+    es_admin = usuario.is_authenticated and (
+        usuario.es_administrador or usuario.es_super_administrador
+    )
     return {
         "es_admin": es_admin,
         "copias": listar_copias() if es_admin else [],
