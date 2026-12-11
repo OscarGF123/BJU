@@ -68,7 +68,8 @@ INSTALLED_APPS = [
     'applications.login',
     'applications.epayco',
     'applications.tienda',
-    'applications.envios'
+    'applications.envios',
+    'applications.legal'
 ]
 
 AUTH_USER_MODEL = 'usuarios.Usuario'

@@ -16,6 +16,7 @@ from applications.carrito_compras.views import calcular_venta
 from applications.epayco.models import ItemsVentas, Ventas
 from applications.epayco.services import EpaycoService
 from applications.epayco.tasks import procesar_pago
+from applications.legal.services import requiere_aceptacion_terminos
 from applications.productos.models import Producto
 
 load_dotenv()
@@ -63,6 +64,7 @@ class ConfirmacionPago(View):
         
         return HttpResponse(status=200)
 
+@method_decorator(requiere_aceptacion_terminos, name="post")
 class IniciarPago(View, LoginRequiredMixin):
 
     def post(self, request):

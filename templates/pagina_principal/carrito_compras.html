@@ -5,9 +5,25 @@
 {% csrf_token %}
 <!-- Quita el minicarrito -->
 {% block minicarrito %}{% endblock %}
-
+ 
 {% block body %}
-
+ 
+    <style>
+        /* Casilla de aceptación de términos (obligatoria para pagar) */
+        .terms-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+        .terms-check input { margin-top: 0.2rem; accent-color: #dc3545; flex-shrink: 0; }
+        .terms-check a { color: inherit; text-decoration: underline; }
+        .checkout-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    </style>
+ 
     <div class="cart-container">
         <!-- Título de la página -->
         <div class="title-row">
@@ -17,7 +33,7 @@
                 <label for="select-all">Seleccionar todo</label>
             </div>
         </div>
-
+ 
         <!-- ========================================
              LISTA DE PRODUCTOS EN EL CARRITO
              ======================================== -->
@@ -80,7 +96,7 @@
                 </div>
             {% endfor %}    
         </div>
-
+ 
         <!-- ========================================
              PANEL DE RESUMEN (SIDEBAR DERECHO)
              ======================================== -->
@@ -111,8 +127,19 @@
                 <span class="summary-value" id="total">$ {{ calcular_venta.total|intcomma }}</span>
             </div>
             
+            <!-- Aceptación de términos: obligatoria para pagar -->
+            <label class="terms-check">
+                <input type="checkbox" id="acepta-terminos">
+                <span>
+                    Acepto los
+                    <a href="{% static 'legal/terminos-y-condiciones.pdf' %}" target="_blank" rel="noopener">términos y condiciones</a>
+                    y la
+                    <a href="{% static 'legal/politica-de-privacidad.pdf' %}" target="_blank" rel="noopener">política de privacidad</a>.
+                </span>
+            </label>
+ 
             <!-- Botón de pagar -->
-            <button class="checkout-btn">Proceder al Pago</button>
+            <button class="checkout-btn" disabled>Proceder al Pago</button>
             
             <!-- Información adicional -->
             <div class="info-badges">
@@ -123,7 +150,7 @@
             </div>
         </div>
     </div>
-
+ 
     <!-- ========================================
          JAVASCRIPT - Funcionalidad del carrito
          ======================================== -->
@@ -133,7 +160,7 @@
             if (document.querySelectorAll('.cart-item').length === 0) {
                 showEmptyCart();
             }
-
+ 
             // Seleccionar todo
             document.getElementById('select-all').addEventListener('change', function() {
                 document.querySelectorAll('.item-select').forEach(cb => cb.checked = this.checked);
@@ -150,7 +177,7 @@
                     });
                 }, 600)
             });
-
+ 
             // Seleccionar un producto
             document.querySelectorAll('.item-select').forEach(check => {
                 check.addEventListener('change', function(e){
@@ -168,7 +195,7 @@
                     }, 600)
                 });
             });
-
+ 
             // Cuando se desmarca uno individual, desactiva el "seleccionar todo"
             document.querySelectorAll('.item-select').forEach(cb => {
                 
@@ -179,7 +206,7 @@
                 });
             });
         });
-
+ 
         // Funcion para guardar la cantidad de un producto cada cierto tiempo
         document.querySelectorAll('.qty-number').forEach(input => {
             input.addEventListener('input', function() {
@@ -192,36 +219,36 @@
                         if (data.status === "success"){
                             this.value = data.cantidad;
                             updateTotal(data.calcular_venta.subtotal, data.calcular_venta.descuento, data.calcular_venta.total);;
-
+ 
                         // Limpiar error si había uno
                         const errorDiv = document.getElementById(`error-${itemId}`);
                         if (errorDiv) {
                             errorDiv.classList.remove('visible');
                             errorDiv.textContent = '';
                         }
-
+ 
                         } else if (data.status === "error"){
-
+ 
                         // ✅ Mostrar error junto al producto
                         const errorDiv = document.getElementById(`error-${itemId}`);
                         if (errorDiv) {
                             errorDiv.textContent = data.message;
                             errorDiv.classList.add('visible');
-
+ 
                             // Se oculta automáticamente en 3 segundos
                             setTimeout(() => {
                                 errorDiv.classList.remove('visible');
                                 errorDiv.textContent = '';
                             }, 10000);
                         }
-
+ 
                         }
                     })
-
+ 
                 }, 600)
             })
         });
-
+ 
         function increaseQty(itemId, cantidadTotalProducto) {
             const qtyElement = document.getElementById(`qty-${itemId}`);
             let currentQty = parseInt(qtyElement.value);  
@@ -230,7 +257,7 @@
                 qtyElement.dispatchEvent(new Event('input'))
             }
         }
-
+ 
         function decreaseQty(itemId) {
             const qtyElement = document.getElementById(`qty-${itemId}`);
             let currentQty = parseInt(qtyElement.value);
@@ -239,7 +266,7 @@
                 qtyElement.dispatchEvent(new Event('input'))
             }
         }
-
+ 
         /* ========================================
            FUNCIÓN: Eliminar un producto del carrito
            Parámetro: id del producto
@@ -275,7 +302,7 @@
                 });
             }
         }
-
+ 
         /* ========================================
            FUNCIÓN: Actualizar totales del resumen
            Recalcula subtotal y total
@@ -289,19 +316,19 @@
                     const qty = item.querySelector('.qty-number').value;            
                     itemCount += parseInt(qty, 10);
                 }
-
+ 
             });
     
             // Actualiza el texto del subtotal
             document.querySelector('.summary-label').textContent = 
                 `Subtotal (${itemCount} producto${itemCount !== 1 ? 's' : ''})`;
-
+ 
             document.querySelector('#subtotal').textContent = `${window.formatPrice(subtotal)}`;
             document.querySelector('#descuento').textContent = `-${window.formatPrice(descuento)}`;
             document.querySelector('#total').textContent = `${window.formatPrice(total)}`;
-
+ 
         }
-
+ 
         /* ========================================
            FUNCIÓN: Mostrar carrito vacío
            ======================================== */
@@ -315,23 +342,38 @@
                 </div>
             `;
         }
-
+ 
         /* ========================================
            FUNCIÓN: Proceder al pago
            ======================================== */
-
-        document.querySelector('.checkout-btn').addEventListener('click', function(e){
+ 
+        const checkoutBtn = document.querySelector('.checkout-btn');
+        const aceptaTerminos = document.getElementById('acepta-terminos');
+ 
+        // El botón de pago solo se habilita cuando el cliente acepta los términos
+        aceptaTerminos.addEventListener('change', function(){
+            checkoutBtn.disabled = !this.checked;
+        });
+        // Por si el navegador recuerda la casilla marcada al volver a la página
+        checkoutBtn.disabled = !aceptaTerminos.checked;
+ 
+        checkoutBtn.addEventListener('click', function(e){
+            // Sin aceptar los términos no se inicia el pago (el servidor también lo verifica)
+            if (!aceptaTerminos.checked) return;
+ 
             // Deshabilitar el boton para evitar sobrecarga de peticiones
             this.disabled = true;
             this.textContent = "Redirigiendo...";
-
+ 
             // Iniciar el proceso de pago
             fetch('{% url "epayco:iniciar_pago" %}', {
                 'method': 'POST',
                 'headers': {
                     'X-CSRFToken': csrftoken,
                     'X-Requested-With': 'XMLHttpRequest'
-                }
+                },
+                // El servidor exige este dato y guarda la constancia de la aceptación
+                'body': new URLSearchParams({ acepta_terminos: 'true' })
             })
             .then(r => r.json())
             .then(data => {
@@ -364,14 +406,14 @@
                     text: `Ha ocurrido un error inesperado ${error}`,
                     confirmButtonText: 'Entendido'
                 })
-
+ 
             })
             .finally(() => {
-                this.disabled = false;
+                this.disabled = !aceptaTerminos.checked;
                 this.textContent = "PROCEDER AL PAGO";
             })
         });
-
+ 
         /* ========================================
            ANIMACIÓN DE FADE OUT PARA ELIMINAR
            ======================================== */

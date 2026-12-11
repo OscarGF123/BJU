@@ -6,6 +6,8 @@ from django.contrib import messages
 from django.shortcuts import redirect
 from django.http import JsonResponse
 
+from applications.legal.models import AceptacionLegal
+from applications.legal.services import registrar_aceptacion
 from applications.login.forms import ReenviarVerificacionForm
 from applications.carrito_compras.models import CarritoCompras, ItemsCarritoCompras
 from applications.login.services import NotificationService, EmailService
@@ -152,6 +154,8 @@ class RegistroView(FormView):
             # Usuario inactivo hasta verificación
             is_verified=False
         )
+
+        registrar_aceptacion(usuario, AceptacionLegal.Contexto.REGISTRO)
         
         # Generar token de verificación
         usuario.generate_verification_token()

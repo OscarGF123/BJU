@@ -79,6 +79,10 @@ class RegistroForm(forms.ModelForm):
         widget=forms.NumberInput(attrs={'class': 'bj-form-control'}),
         label='Teléfono'
     )
+    acepta_terminos = forms.BooleanField(
+        required=True,
+        error_messages={"required": "Debes aceptar los términos y condiciones y la política de privacidad."},
+    )
 
     class Meta:
         model = Usuario
@@ -151,6 +155,9 @@ class RegistroForm(forms.ModelForm):
             except ValidationError as error:
                 self.add_error('password', error)
 
+    def campos_visibles(self):
+        """Campos sin la casilla de términos, que se pinta aparte con sus enlaces."""
+        return [c for c in self.visible_fields() if c.name != "acepta_terminos"]
 
 class ReenviarVerificacionForm(forms.Form):
     email = forms.EmailField(
